@@ -135,7 +135,7 @@ export default {
 
     // 7. AKAR - Redirect ke frontend
     // Karena frontend sudah di Pages, redirect ke sana
-    return Response.redirect('https://email-sementara.pages.dev', 302);
+    return Response.redirect('https://tess.therip4ldi.workers.dev', 302);
   }
 };
 
