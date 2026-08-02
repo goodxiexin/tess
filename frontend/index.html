@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Email Sementara</title>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f6f7fb;
+      color: #111827;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .wrap {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 32px 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 22px;
+    }
+    .brand .material-icons {
+      color: #2563eb;
+    }
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, .08);
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    .title {
+      font-size: 30px;
+      font-weight: 900;
+      margin: 0 0 8px;
+    }
+    .notice {
+      color: #6b7280;
+      margin: 0 0 22px;
+      line-height: 1.7;
+    }
+    .email {
+      font-size: 24px;
+      font-weight: 900;
+      word-break: break-all;
+      background: #f3f4f6;
+      border-radius: 16px;
+      padding: 18px;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .email.center {
+      text-align: center;
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: stretch;
+      width: 100%;
+    }
+    .actions button,
+    .actions .btn {
+      flex: 1 1 0;
+      min-width: 0;
+      justify-content: center;
+      border: 0;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .actions button.secondary,
+    .actions .btn.secondary {
+      background: #111827;
+    }
+    .custom-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .custom-row input {
+      flex: 1 1 180px;
+      min-width: 0;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 16px;
+    }
+    .custom-row select {
+      flex: 0 1 160px;
+      min-width: 120px;
+      padding: 12px;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid #d0d5dd;
+      background: #fff;
+    }
+    .hint {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 10px;
+    }
+    .mail {
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px;
+      margin: 12px 0;
+      cursor: pointer;
+    }
+    .mail .subject {
+      font-weight: 800;
+    }
+    .mail .meta {
+      font-size: 13px;
+      color: #6b7280;
+      margin-top: 6px;
+    }
+    .mail .body {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid #e5e7eb;
+      line-height: 1.7;
+    }
+    .mail.open .body {
+      display: block;
+    }
+    .empty {
+      text-align: center;
+      color: #6b7280;
+      padding: 28px;
+    }
+    .attachment-link {
+      background: #111827;
+      color: #fff;
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .stats-info {
+      text-align: center;
+      color: #6b7280;
+      font-size: 13px;
+      margin: 16px 0;
+      line-height: 1.8;
+    }
+    .stats-info strong {
+      color: #2563eb;
+    }
+    .footer {
+      text-align: center;
+      color: #9ca3af;
+      font-size: 13px;
+      margin: 24px 0;
+    }
+    .toast {
+      position: fixed;
+      left: 50%;
+      top: 32px;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      z-index: 9999;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+      display: none;
+    }
+    @media(max-width:640px) {
+      .wrap {
+        padding: 18px 10px;
+      }
+      .title {
+        font-size: 24px;
+      }
+      .email {
+        font-size: 19px;
+        padding: 14px;
+      }
+      .card {
+        padding: 16px;
+        border-radius: 16px;
+      }
+      .actions button,
+      .actions .btn {
+        padding: 14px 14px;
+        font-size: 15px;
+        border-radius: 12px;
+        flex: 1 1 100%;
+      }
+      .custom-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .custom-row input,
+      .custom-row select {
+        width: 100%;
+        min-width: 0;
+      }
+      .mail {
+        padding: 12px;
+      }
+      .brand {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="copyToast" class="toast"></div>
+
+  <div class="wrap">
+    <div class="header">
+      <a class="brand" href="/">
+        <span class="material-icons">mail</span>
+        <span>Email Sementara</span>
+      </a>
+    </div>
+
+    <div class="card" id="app">
+      <!-- Konten akan di-render oleh JavaScript -->
+      <div id="content"></div>
+    </div>
+
+    <div class="footer">© 2026 Email Sementara - Powered by Cloudflare</div>
+  </div>
+
+  <script>
+    // ============================================================
+    // KONFIGURASI
+    // ============================================================
+    const API_BASE = 'https://email-sementara.therip4ldi.workers.dev/'; // ← GANTI DENGAN URL WORKER-MU
+    const DOMAINS = ['rip4ldi.my.id']; // ← GANTI DENGAN DOMAIN-MU
+
+    // State
+    let currentBox = '';
+    let currentDomain = DOMAINS[0];
+    let countdown = 30;
+    let isLoading = false;
+
+    // ============================================================
+    // UTILITY
+    // ============================================================
+    function getBoxFromPath() {
+      const path = window.location.pathname;
+      const parts = path.split('/').filter(Boolean);
+      return parts.length > 0 ? normalizeBox(parts[0]) : '';
+    }
+
+    function normalizeBox(value) {
+      const local = String(value || '').trim().split('@')[0] || '';
+      return local.replace(/[^a-z0-9_-]/gi, '').toUpperCase();
+    }
+
+    function randomBox() {
+      return Math.random().toString(36).slice(2, 10).toUpperCase();
+    }
+
+    function getFullAddress(box, domain) {
+      return `${box}@${domain}`;
+    }
+
+    function escapeHTML(value) {
+      return String(value || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatTime(timestamp) {
+      if (!timestamp) return '';
+      const d = new Date(timestamp);
+      return d.toLocaleString('id-ID', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('copyToast');
+      toast.textContent = message;
+      toast.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.style.display = 'none';
+      }, 2000);
+    }
+
+    async function copyText(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Tersalin!');
+      } catch {
+        showToast('Gagal menyalin');
+      }
+    }
+
+    // ============================================================
+    // API CALLS
+    // ============================================================
+    async function fetchInbox(box) {
+      const res = await fetch(`${API_BASE}/api/list?box=${encodeURIComponent(box)}`);
+      if (!res.ok) throw new Error('Gagal mengambil inbox');
+      return res.json();
+    }
+
+    async function fetchMail(box, id) {
+      const res = await fetch(`${API_BASE}/api/mail?box=${encodeURIComponent(box)}&id=${encodeURIComponent(id)}`);
+      if (!res.ok) throw new Error('Gagal mengambil email');
+      return res.json();
+    }
+
+    async function fetchStats() {
+      const res = await fetch(`${API_BASE}/api/stats`);
+      if (!res.ok) return null;
+      return res.json();
+    }
+
+    // ============================================================
+    // RENDER FUNCTIONS
+    // ============================================================
+    function renderHome() {
+      const content = document.getElementById('content');
+      const random = randomBox();
+      const fullAddress = getFullAddress(random, currentDomain);
+
+      content.innerHTML = `
+        <h1 class="title">Mulai Cepat</h1>
+        <p class="notice">Hasilkan nama email secara acak, atau masukkan nama sendiri untuk masuk ke inbox pribadi.</p>
+        <div class="email center" id="randomEmail">${escapeHTML(fullAddress)}</div>
+        <div class="actions">
+          <button onclick="openRandom()"><span class="material-icons">inbox</span>Buka Email</button>
+          <button class="secondary" onclick="setRandom()"><span class="material-icons">auto_awesome</span>Acak Email</button>
+          <button class="secondary" onclick="copyRandom()"><span class="material-icons">content_copy</span>Salin Email</button>
+        </div>
+        <div class="custom-row">
+          <input id="customBox" placeholder="Masukkan nama khusus" onkeydown="if(event.key==='Enter') openCustom()">
+          <select id="domainSelect">
+            ${DOMAINS.map(d => `<option value="${escapeHTML(d)}" ${d === currentDomain ? 'selected' : ''}>@${escapeHTML(d)}</option>`).join('')}
+          </select>
+        </div>
+        <div class="actions">
+          <button onclick="openCustom()"><span class="material-icons">inbox</span>Buka Kotak Masuk</button>
+        </div>
+        <div class="hint">Masukkan nama depan atau alamat email lengkap.</div>
+        <div class="stats-info" id="statsInfo">Memuat statistik...</div>
+      `;
+
+      // Event listener untuk dropdown
+      document.getElementById('domainSelect').addEventListener('change', function() {
+        currentDomain = this.value;
+        setRandom();
+      });
+
+      loadStats();
+    }
+
+    function renderInbox(box, domain) {
+      const content = document.getElementById('content');
+      const fullAddress = getFullAddress(box, domain);
+
+      content.innerHTML = `
+        <h1 class="title">Kotak Masuk</h1>
+        <p class="notice">Email untuk <strong>${escapeHTML(fullAddress)}</strong></p>
+        <div class="email" id="emailText">${escapeHTML(fullAddress)}</div>
+        <div class="actions">
+          <button onclick="copyText('${escapeHTML(fullAddress)}')"><span class="material-icons">content_copy</span>Salin Email</button>
+          <button class="secondary" onclick="copyText(window.location.href)"><span class="material-icons">link</span>Salin URL</button>
+          <button class="secondary" onclick="loadInbox(true)"><span class="material-icons">refresh</span>Refresh</button>
+          <button class="secondary" onclick="goHome()"><span class="material-icons">home</span>Beranda</button>
+        </div>
+        <div class="hint">
+          <span id="refreshCountdown">30</span> detik refresh otomatis
+        </div>
+        <div id="mailList" style="margin-top:18px">Memuat email...</div>
+      `;
+
+      // Set currentBox
+      currentBox = box;
+
+      // Load inbox
+      loadInbox(false);
+    }
+
+    function renderMailList(emails) {
+      const list = document.getElementById('mailList');
+      if (!list) return;
+
+      if (!emails || emails.length === 0) {
+        list.innerHTML = '<div class="empty">Belum ada email. Refresh nanti.</div>';
+        return;
+      }
+
+      list.innerHTML = emails.map((mail) => `
+        <div class="mail" data-id="${escapeHTML(mail.id)}" onclick="toggleMail(this)">
+          <div class="subject">${escapeHTML(mail.subject || '(Tanpa Subjek)')}</div>
+          <div class="meta">Dari: ${escapeHTML(mail.from || '')} · ${formatTime(mail.time)}</div>
+          <div class="body" id="body-${escapeHTML(mail.id)}">Memuat...</div>
+        </div>
+      `).join('');
+    }
+
+    // ============================================================
+    // LOAD FUNCTIONS
+    // ============================================================
+    let countdownInterval;
+
+    function startCountdown() {
+      clearInterval(countdownInterval);
+      countdown = 30;
+      updateCountdownDisplay();
+      countdownInterval = setInterval(() => {
+        countdown--;
+        if (countdown <= 0) {
+          countdown = 30;
+          loadInbox(false);
+        }
+        updateCountdownDisplay();
+      }, 1000);
+    }
+
+    function updateCountdownDisplay() {
+      const el = document.getElementById('refreshCountdown');
+      if (el) el.textContent = countdown;
+    }
+
+    async function loadInbox(manual = false) {
+      if (!currentBox || isLoading) return;
+      isLoading = true;
+
+      if (manual) {
+        countdown = 30;
+        updateCountdownDisplay();
+      }
+
+      const list = document.getElementById('mailList');
+      if (!list) return;
+
+      try {
+        const data = await fetchInbox(currentBox);
+        renderMailList(data.emails || []);
+        list.dataset.loaded = '1';
+      } catch (error) {
+        console.error(error);
+        if (!list.dataset.loaded) {
+          list.innerHTML = '<div class="empty">Gagal memuat inbox. Coba lagi nanti.</div>';
+        }
+      } finally {
+        isLoading = false;
+      }
+    }
+
+    async function loadStats() {
+      const el = document.getElementById('statsInfo');
+      if (!el) return;
+      try {
+        const stats = await fetchStats();
+        if (stats) {
+          el.innerHTML = `
+            <strong>${stats.mailboxCount || 0}</strong> kotak email dibuat ·
+            Total <strong>${stats.totalCount || 0}</strong> email diterima
+          `;
+        }
+      } catch {
+        el.textContent = 'Statistik tidak tersedia';
+      }
+    }
+
+    // ============================================================
+    // MAIL DETAIL
+    // ============================================================
+    async function toggleMail(el) {
+      const isOpen = el.classList.contains('open');
+      el.classList.toggle('open');
+
+      if (!isOpen) {
+        // Buka, muat konten
+        const id = el.dataset.id;
+        const body = document.getElementById(`body-${id}`);
+        if (!body) return;
+
+        try {
+          const data = await fetchMail(currentBox, id);
+          const mail = data.mail || {};
+          body.innerHTML = `
+            <div style="white-space:pre-wrap;word-break:break-word">${escapeHTML(mail.content || '')}</div>
+            ${renderAttachments(mail)}
+          `;
+        } catch {
+          body.textContent = 'Gagal memuat isi email.';
+        }
+      }
+    }
+
+    function renderAttachments(mail) {
+      const files = Array.isArray(mail.attachments) ? mail.attachments : [];
+      if (!files.length) return '';
+
+      return `
+        <div style="margin-top:12px">
+          <div class="meta">Lampiran:</div>
+          ${files.map((file) => `
+            <a class="attachment-link" 
+               href="${API_BASE}/api/attachment?box=${encodeURIComponent(currentBox)}&id=${encodeURIComponent(mail.id)}&name=${encodeURIComponent(file.filename)}"
+               target="_blank" rel="noopener"
+               style="margin-top:6px">
+              <span class="material-icons" style="font-size:16px">attach_file</span>
+              ${escapeHTML(file.filename || 'Lampiran')}
+            </a>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ============================================================
+    // NAVIGATION
+    // ============================================================
+    function setRandom() {
+      const el = document.getElementById('randomEmail');
+      if (!el) return;
+      const box = randomBox();
+      const domain = getSelectedDomain();
+      el.textContent = getFullAddress(box, domain);
+    }
+
+    function getSelectedDomain() {
+      const sel = document.getElementById('domainSelect');
+      return sel ? sel.value : currentDomain;
+    }
+
+    function openRandom() {
+      const text = document.getElementById('randomEmail')?.textContent || '';
+      const box = normalizeBox(text);
+      const domain = getSelectedDomain();
+      if (box) {
+        window.location.href = `/${box}?domain=${encodeURIComponent(domain)}`;
+      }
+    }
+
+    function copyRandom() {
+      const text = document.getElementById('randomEmail')?.textContent || '';
+      copyText(text);
+    }
+
+    function openCustom() {
+      const input = document.getElementById('customBox');
+      const box = normalizeBox(input?.value || '');
+      const domain = getSelectedDomain();
+      if (box) {
+        window.location.href = `/${box}?domain=${encodeURIComponent(domain)}`;
+      } else {
+        showToast('Masukkan nama email terlebih dahulu');
+      }
+    }
+
+    function goHome() {
+      window.location.href = '/';
+    }
+
+    // ============================================================
+    // ROUTING
+    // ============================================================
+    function initRouter() {
+      const box = getBoxFromPath();
+      const params = new URLSearchParams(window.location.search);
+      const domain = params.get('domain') || DOMAINS[0];
+      currentDomain = domain;
+
+      if (box) {
+        renderInbox(box, domain);
+        startCountdown();
+      } else {
+        renderHome();
+      }
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    // Jalankan saat halaman dimuat
+    initRouter();
+
+    // Jika ada perubahan URL (untuk SPA)
+    window.addEventListener('popstate', () => {
+      initRouter();
+    });
+  </script>
+</body>
+</html>
